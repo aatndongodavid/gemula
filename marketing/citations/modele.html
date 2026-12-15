@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Citation Gemula</title>
+<!-- Modèle des visuels de citations (1080 x 1080). La citation se choisit par l'adresse : modele.html#1 à #10 (voir citations.json). -->
+<style>
+  @font-face { font-family: 'Poppins'; font-weight: 600; src: url('assets/Poppins-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-weight: 700; src: url('assets/Poppins-700.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; }
+  body { position: relative; background: #130D07; font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
+  .logo { position: absolute; left: 72px; top: 76px; height: 122px; }
+  .reseaux { position: absolute; right: 92px; top: 82px; display: flex; align-items: center; gap: 26px; }
+  .reseaux .nom { font-weight: 700; font-size: 38px; color: #FFFFF9; letter-spacing: -.01em; }
+  .reseaux svg { display: block; }
+  .citation { position: absolute; left: 120px; right: 120px; top: 46%; transform: translateY(-50%); text-align: center;
+    font-weight: 700; font-size: 68px; line-height: 1.32; letter-spacing: -.012em; color: #FFFFF9; text-wrap: balance; }
+  .citation .chute { color: #FF5000; text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 12px; white-space: nowrap; }
+  .site { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-weight: 700; font-size: 42px; color: #FF5000; }
+</style>
+</head>
+<body>
+  <img class="logo" src="assets/gemula-logo.webp" alt="Gemula">
+  <div class="reseaux">
+    <span class="nom">gemula</span>
+    <!-- LinkedIn : carré orange, lettres sombres -->
+    <svg width="60" height="60" viewBox="0 0 60 60" aria-label="LinkedIn"><rect width="60" height="60" rx="5" fill="#FF5000"/><text x="30" y="46" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="40" fill="#130D07" letter-spacing="-1">in</text></svg>
+    <!-- Facebook : lettre « f » orange -->
+    <svg width="26" height="44" viewBox="0 0 26 44" aria-label="Facebook"><text x="13" y="38" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="46" fill="#FF5000">f</text></svg>
+  </div>
+  <p class="citation" id="citation"></p>
+  <div class="site">gemula.org</div>
+  <script>
+    // Citations embarquées pour que le modèle s'ouvre aussi sans serveur (copie de citations.json)
+    const CITATIONS = [{"avant": "On ne fusionne pas les cellules.", "chute": "Jamais."}, {"avant": "Ctrl+Z ne marche pas dans la", "chute": "vraie vie."}, {"avant": "Prompt flou, réponse", "chute": "floue."}, {"avant": "Les données ne mentent pas. Le fichier Excel,", "chute": "parfois."}, {"avant": "« Ça marche sur ma machine » n'est pas une", "chute": "méthode."}, {"avant": "Mot de passe : 123456. Le hacker te dit", "chute": "merci."}, {"avant": "Le réseau a coupé. Pas notre", "chute": "motivation."}, {"avant": "Le tableau de bord ? Il était pour", "chute": "hier."}, {"avant": "On ne recopie plus les chiffres", "chute": "à la main."}, {"avant": "final_v3_def_OK.xlsx n'est pas une", "chute": "version finale."}];
+    const n = Math.max(1, Math.min(CITATIONS.length, parseInt(location.hash.slice(1), 10) || 1));
+    // Typographie française : espaces insécables avant ? ! : ; et à l'intérieur des guillemets
+    const fr = (t) => t.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+    const c0 = CITATIONS[n - 1];
+    const c = { avant: fr(c0.avant), chute: fr(c0.chute) };
+    const el = document.getElementById('citation');
+    el.append(c.avant + ' ');
+    const s = document.createElement('span'); s.className = 'chute'; s.textContent = c.chute; el.append(s);
+  </script>
+</body>
+</html>
