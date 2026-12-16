@@ -19,12 +19,15 @@ features:
   - "Gratuit pour les étudiants, forfaits pour les établissements"
 status: en-cours
 links:
-  demo: ""
+  demo: "https://pineapple.cm"
   github: ""
 cover: "/images/projets/pineapple.webp"
 gallery:
+  - "/images/projets/pineapple-fetes.webp"
   - "/images/projets/pineapple-fonctions.webp"
+  - "/images/projets/pineapple-resultats.webp"
   - "/images/projets/pineapple-covoiturage.webp"
+  - "/images/projets/pineapple-gemula.webp"
 ---
 
 ## Ton campus, enfin réuni
