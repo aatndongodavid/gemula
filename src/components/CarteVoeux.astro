@@ -1,0 +1,75 @@
+---
+// Carte de vœux de fin d'année, affichée seulement pendant les fêtes (classe .noel).
+// Les chiffres viennent du contenu du site : rien à mettre à jour à la main.
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+
+const projets = (await getCollection('projets')).length;
+const talents = (await getCollection('talents')).length;
+const questions = (await getCollection('diagnostic')).reduce((n, d) => n + d.data.questions.length, 0);
+
+const bilan = [
+  { valeur: String(projets), texte: 'projets construits, dont Dataikos Atlas et Pineapple' },
+  { valeur: String(talents), texte: 'talents dans le collectif' },
+  { valeur: '2', texte: 'ateliers chez EK NumériK : l\'IA en octobre, PowerPoint en décembre' },
+  { valeur: '2', texte: 'formations menées, dont le Machine Learning No Code' },
+  { valeur: String(questions), texte: 'questions dans le diagnostic en ligne' }
+];
+
+const boules = [
+  { x: 74, fil: 46, r: 26, c1: '#FF8547', c2: '#C23A00', delai: 0 },
+  { x: 84, fil: 90, r: 34, c1: '#FFD36B', c2: '#C98A00', delai: .6 },
+  { x: 93, fil: 58, r: 22, c1: '#FF5A4E', c2: '#A3130B', delai: 1.2 }
+];
+---
+<section class="saison-noel container-g pb-20 md:pb-28" aria-labelledby="voeux-titre">
+  <div class="relative isolate overflow-hidden rounded-3xl border border-[#FFC24A]/30 bg-surface px-6 py-12 md:px-12 md:py-14">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_85%_0%,rgba(255,194,74,0.18),transparent_70%),radial-gradient(50%_70%_at_0%_100%,rgba(255,80,0,0.16),transparent_70%)]" aria-hidden="true"></div>
+
+    <!-- Boules de Noël suspendues -->
+    <svg class="pointer-events-none absolute inset-x-0 top-0 hidden h-44 w-full md:block" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+      {boules.map((b) => (
+        <line x1={b.x} y1="0" x2={b.x} y2={b.fil * 0.4} stroke="rgba(255,255,255,.25)" stroke-width=".15" vector-effect="non-scaling-stroke" />
+      ))}
+    </svg>
+    {boules.map((b) => (
+      <span class="boule absolute hidden md:block" aria-hidden="true" style={`left:calc(${b.x}% - ${b.r}px); top:${b.fil * 0.4 * 4.4 / 1.76}px; width:${b.r * 2}px; height:${b.r * 2}px; --c1:${b.c1}; --c2:${b.c2}; animation-delay:${b.delai}s`}></span>
+    ))}
+
+    <div class="max-w-2xl">
+      <p class="eyebrow !text-[#FFC24A]"><Icon name="sparkles" /> Saison des fêtes</p>
+      <h2 id="voeux-titre" class="mt-4 text-display-md text-balance bg-gradient-to-b from-white to-[#FFD36B] bg-clip-text text-transparent">Joyeux Noël et bonne année 2027 !</h2>
+      <p class="mt-5 text-lg leading-relaxed text-muted">
+        Merci aux entreprises et aux partenaires qui nous ont fait confiance, aux familles, et à chaque membre de Gemula Community. 2026 a été une année de construction. En 2027, on continue d'apprendre, de construire et de transmettre, ensemble.
+      </p>
+    </div>
+
+    <p class="mt-10 text-sm font-medium text-fg">2026 en quelques chiffres</p>
+    <ul class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
+      {bilan.map((b) => (
+        <li class="rounded-2xl border border-line bg-bg/60 p-5">
+          <span class="block text-3xl font-semibold tracking-tightest text-[#FFC24A]">{b.valeur}</span>
+          <span class="mt-1 block text-sm leading-snug text-muted">{b.texte}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="/diagnostic" class="btn-primary">Démarrez 2027 avec une équipe prête <Icon name="arrow_forward" /></a>
+      <a href="/communaute#rejoindre" class="btn-ghost">Rejoindre Gemula Community</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .boule {
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fff 0 6%, var(--c1) 22%, var(--c2) 78%);
+    box-shadow: 0 10px 24px -6px rgba(0,0,0,.6), inset -4px -6px 12px rgba(0,0,0,.25);
+    transform-origin: 50% -120px;
+    animation: balance 4.5s ease-in-out infinite;
+  }
+  .boule::before { content: ''; position: absolute; left: 50%; top: -7px; width: 12px; height: 9px; margin-left: -6px; border-radius: 2px; background: linear-gradient(#E9E9E9, #8E8E8E); }
+  @keyframes balance { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce) { .boule { animation: none; } }
+</style>

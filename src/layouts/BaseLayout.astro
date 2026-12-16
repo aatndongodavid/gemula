@@ -5,6 +5,7 @@ import SEO from '@components/SEO.astro';
 import Intro from '@components/Intro.astro';
 import CookieBanner from '@components/CookieBanner.astro';
 import '@styles/global.css';
+import { enSaisonNoel, finNoel } from '@lib/saison';
 
 interface Props {
   title?: string;
@@ -18,15 +19,18 @@ interface Props {
 }
 
 const { title, description, image, imageAlt, type, jsonLd, noindex = false, intro = false } = Astro.props;
+const noel = enSaisonNoel();
 ---
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class={noel ? 'noel' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <!-- Avant tout rendu : active les animations et décide de l'intro (une fois par session) -->
-    <script is:inline define:vars={{ intro }}>
+    <script is:inline define:vars={{ intro, finNoel }}>
       document.documentElement.classList.add('js');
+      // Fêtes terminées : on retire le décor de Noël même si le site n'a pas été reconstruit
+      if (Date.now() > Date.parse(finNoel)) document.documentElement.classList.remove('noel');
       try {
         var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (intro && !calm && !sessionStorage.getItem('gemula-intro')) document.documentElement.classList.add('intro');

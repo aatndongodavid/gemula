@@ -39,5 +39,10 @@
     "hebergeur": "LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris, France",
     "loiDonnees": "loi n° 2024/017 du 23 décembre 2024 relative à la protection des données à caractère personnel au Cameroun",
     "miseAJour": "16 novembre 2026"
+  },
+  "noel": {
+    "_note": "Ambiance de Noël sur le site entre ces deux dates (incluses). Après la date de fin, elle disparaît d'elle-même, même sans nouvelle mise en ligne.",
+    "debut": "2026-12-01",
+    "fin": "2027-01-06"
   }
 }

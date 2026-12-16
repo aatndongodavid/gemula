@@ -4,7 +4,7 @@ import Breadcrumb from '@components/Breadcrumb.astro';
 import Icon from '@components/Icon.astro';
 import SessionVedette from '@components/SessionVedette.astro';
 import site from '@data/site.json';
-import { sessions } from '@lib/sessions';
+import { sessions, bornes } from '@lib/sessions';
 
 const whatsappUrl = site.community?.whatsappUrl ?? '';
 
@@ -16,7 +16,7 @@ const espaces = [
 ];
 
 // Sessions : src/data/communaute.json (statut calculé à partir des dates)
-const { vedette, preparation: programmes } = sessions();
+const { vedette, preparation: programmes, terminees } = sessions();
 
 const roles = [
   { titre: 'Membre de la communauté', desc: 'Participe aux échanges, aux activités ouvertes et aux formations selon leurs conditions.' },
@@ -143,6 +143,29 @@ const jsonLd = {
           </article>
         ))}
       </div>
+
+      {terminees.length > 0 && (
+        <>
+          <h3 class="mt-16 text-sm font-medium text-fg" data-reveal>Sessions passées</h3>
+          <ul class="mt-4 grid gap-4 md:grid-cols-2">
+            {terminees.map((t) => {
+              const b = bornes(t)!;
+              const fmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Douala' });
+              return (
+                <li class="card flex flex-col" data-reveal>
+                  <div class="flex flex-wrap items-center gap-2"><span class="tag">Session terminée</span>{t.format && <span class="tag">{t.format}</span>}</div>
+                  <h4 class="mt-4 text-lg font-semibold text-fg">{t.titre}</h4>
+                  <p class="mt-1 text-sm text-muted">Du {fmt.format(b.debut).replace(/ \d{4}$/, '')} au {fmt.format(b.fin)}</p>
+                  <div class="mt-5 flex flex-wrap gap-4 text-sm font-medium">
+                    {t.article && <a href={t.article} class="inline-flex items-center gap-1.5 text-fg">Lire l'annonce <Icon name="arrow_forward" /></a>}
+                    <a href="#rejoindre" class="inline-flex items-center gap-1.5 text-accent-text">Être prévenu de la prochaine <Icon name="arrow_forward" /></a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
 
       <p class="mt-8 rounded-2xl border border-line bg-bg/60 p-5 text-[0.9375rem] text-muted" data-reveal>
         Vous cherchez une formation pour les équipes de votre entreprise ? Consultez nos <a href="/formations" class="font-medium text-fg underline decoration-accent decoration-2 underline-offset-4">formations pour entreprises</a>.

@@ -5,6 +5,8 @@ import Icon from '@components/Icon.astro';
 import Logo from '@components/Logo.astro';
 import PostCard from '@components/PostCard.astro';
 import SessionVedette from '@components/SessionVedette.astro';
+import Paillettes from '@components/Paillettes.astro';
+import CarteVoeux from '@components/CarteVoeux.astro';
 import { sessions, dateLongue } from '@lib/sessions';
 
 import site from '@data/site.json';
@@ -73,11 +75,13 @@ const homeJsonLd = {
   <section class="relative isolate overflow-hidden">
     <div class="glow-top absolute inset-0 -z-10" aria-hidden="true"></div>
     <div class="grid-bg absolute inset-0 -z-10" aria-hidden="true"></div>
+    <Paillettes />
 
     <div class="container-g pt-16 pb-12 md:pt-24 md:pb-16 text-center">
       <a href={annonce.href} class="pill hover:border-line-strong hover:text-fg transition-colors animate-fade-up">
         <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-        {annonce.texte}
+        <span class="saison-noel-inline">Joyeux Noël ! Démarrez 2027 avec une équipe prête</span>
+        <span class="hors-noel">{annonce.texte}</span>
         <Icon name="arrow_forward" class="text-[0.9em]" />
       </a>
 
@@ -131,6 +135,8 @@ const homeJsonLd = {
       </dl>
     </div>
   </section>
+
+  <CarteVoeux />
 
   <!-- ============ TROIS PORTES D'ENTRÉE ============ -->
   <section class="container-g section border-t border-line">

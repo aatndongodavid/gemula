@@ -1,0 +1,17 @@
+---
+// Guirlande lumineuse sous le menu, visible seulement pendant les fêtes (classe .noel sur <html>).
+const couleurs = ['#FF5000', '#FFC24A', '#FF3B30', '#2ECC71', '#FFFFFF'];
+const ampoules = Array.from({ length: 34 }, (_, i) => ({
+  x: 1.5 + i * 2.95,
+  couleur: couleurs[i % couleurs.length],
+  delai: ((i * 37) % 23) / 10
+}));
+// Fil légèrement ondulé entre les points d'accroche
+const fil = Array.from({ length: 101 }, (_, i) => `${i},${(4 + 3 * Math.abs(Math.sin((i / 100) * Math.PI * 8))).toFixed(2)}`).join(' ');
+---
+<div class="guirlande" aria-hidden="true">
+  <svg viewBox="0 0 100 10" preserveAspectRatio="none" class="guirlande-fil"><polyline points={fil} fill="none" stroke="rgba(255,255,255,.22)" stroke-width=".12" vector-effect="non-scaling-stroke" /></svg>
+  {ampoules.map((a) => (
+    <span class="ampoule" style={`left:${a.x}%; --c:${a.couleur}; animation-delay:${a.delai}s; top:${(4 + 3 * Math.abs(Math.sin((a.x / 100) * Math.PI * 8))) * 1.2}px`}></span>
+  ))}
+</div>

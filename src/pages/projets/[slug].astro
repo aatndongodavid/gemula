@@ -136,17 +136,19 @@ import { galleryAlt } from '@lib/alt';
   <!-- Galerie -->
   {data.gallery.length > 0 && (
     <section class="container-g py-16 border-t border-line">
-      <SectionHeading eyebrow="Aperçus" title="Quelques écrans." />
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <SectionHeading eyebrow="Galerie" title={data.gallery.length > 2 ? 'Écrans et visuels.' : 'Quelques écrans.'} />
+      <!-- Mosaïque : chaque image garde ses proportions (captures, affiches) ; un clic l'ouvre en grand -->
+      <div class={`gap-5 ${data.gallery.length > 2 ? 'columns-1 sm:columns-2 lg:columns-3' : 'columns-1 md:columns-2'}`}>
         {data.gallery.map((img, i) => (
-          <div class="rounded-xl overflow-hidden border border-line bg-surface aspect-[4/3]">
+          <a href={img} target="_blank" rel="noopener" class="group mb-5 block break-inside-avoid overflow-hidden rounded-xl border border-line bg-surface">
             <img
               src={img}
               alt={galleryAlt(img, data.title, i)}
-              class="w-full h-full object-cover"
+              class="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
               loading="lazy"
+              decoding="async"
             />
-          </div>
+          </a>
         ))}
       </div>
     </section>
