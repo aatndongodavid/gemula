@@ -425,9 +425,13 @@
     {
       "titre": "Atelier Microsoft PowerPoint avec EK NumériK",
       "date": "12 décembre 2026",
-      "format": "Atelier en présentiel chez EK NumériK, à Douala",
-      "texte": "Deuxième collaboration avec EK NumériK, six semaines après l'atelier d'initiation à l'IA : un atelier consacré à l'utilisation de Microsoft PowerPoint.",
-      "points": [],
+      "format": "5 heures en présentiel chez EK NumériK, à Douala",
+      "texte": "Deuxième collaboration avec EK NumériK, six semaines après l'atelier d'initiation à l'IA : une introduction à Microsoft PowerPoint pour des enfants, animée par David Aat Ndongo, fondateur de Gemula.",
+      "points": [
+        "Découvrir PowerPoint et son interface",
+        "Créer ses premières diapositives",
+        "Présenter son travail avec un support visuel"
+      ],
       "image": ""
     }
   ],
