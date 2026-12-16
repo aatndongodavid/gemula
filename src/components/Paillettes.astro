@@ -1,0 +1,66 @@
+---
+// Paillettes dorées et flocons qui tombent doucement, pendant les fêtes uniquement.
+// Rien ne s'anime si le visiteur limite les animations ; pause hors écran et onglet caché.
+---
+<canvas class="paillettes saison-noel" aria-hidden="true"></canvas>
+
+<style>
+  .paillettes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -5; }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.paillettes');
+  const root = document.documentElement;
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas && root.classList.contains('noel') && !calme) {
+    const ctx = canvas.getContext('2d')!;
+    const couleurs = ['255,194,74', '255,255,255', '255,133,71', '255,214,140'];
+    let w = 0, h = 0, dpr = 1;
+    type P = { x: number; y: number; r: number; vy: number; phase: number; amp: number; c: string; a: number };
+    let parts: P[] = [];
+    const nouvelle = (haut = false): P => ({
+      x: Math.random() * w,
+      y: haut ? -10 : Math.random() * h,
+      r: 0.8 + Math.random() * 2.2,
+      vy: 0.25 + Math.random() * 0.7,
+      phase: Math.random() * Math.PI * 2,
+      amp: 0.3 + Math.random() * 0.8,
+      c: couleurs[Math.floor(Math.random() * couleurs.length)],
+      a: 0.35 + Math.random() * 0.55
+    });
+    const taille = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(90, (w * h) / 16000));
+      parts = Array.from({ length: n }, () => nouvelle());
+    };
+    taille();
+    addEventListener('resize', taille);
+
+    let visible = true, raf = 0, t = 0;
+    const dessiner = () => {
+      t += 0.016;
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.y += p.vy;
+        p.x += Math.sin(t + p.phase) * p.amp * 0.4;
+        if (p.y > h + 10) Object.assign(p, nouvelle(true));
+        const scint = 0.6 + 0.4 * Math.sin(t * 3 + p.phase);
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${p.c},${(p.a * scint).toFixed(3)})`;
+        ctx.shadowColor = `rgba(${p.c},.8)`;
+        ctx.shadowBlur = p.r * 3;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(dessiner);
+    };
+    const lancer = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(dessiner); };
+    const arreter = () => { cancelAnimationFrame(raf); raf = 0; };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? lancer() : arreter(); }).observe(canvas);
+    document.addEventListener('visibilitychange', () => (document.hidden ? arreter() : lancer()));
+    lancer();
+  }
+</script>

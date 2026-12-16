@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import Guirlande from './Guirlande.astro';
 
 const links = [
   { href: '/formations', label: 'Formations' },
@@ -72,6 +73,7 @@ function isActive(href: string) {
       <a href="/collaborer" class="btn-primary mt-3 mb-3">Nous contacter</a>
     </nav>
   </div>
+  <Guirlande />
 </header>
 
 <script>

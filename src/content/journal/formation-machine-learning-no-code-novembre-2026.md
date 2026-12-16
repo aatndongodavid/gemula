@@ -8,7 +8,9 @@ tags: ["Gemula Community", "Machine Learning", "No Code", "Orange Data Mining", 
 cover: "/images/communaute/ml-no-code-programme.webp"
 ---
 
-**Comprendre comment une machine apprend, et le faire soi-même, sans écrire une ligne de code.** C'est le pari de la nouvelle formation ouverte à tous de Gemula Community, qui démarre le **30 novembre 2026**.
+> **Session terminée.** Cette formation s'est déroulée du 30 novembre au 3 décembre 2026. Merci à toutes celles et ceux qui y ont participé ! Pour être prévenu de la prochaine session, [rejoignez Gemula Community](/communaute#rejoindre).
+
+**Comprendre comment une machine apprend, et le faire soi-même, sans écrire une ligne de code.** C'était le pari de la formation ouverte à tous de Gemula Community, du **30 novembre au 3 décembre 2026**.
 
 ## Quatre jours pour passer de la théorie au projet
 
@@ -21,13 +23,13 @@ La formation s'appuie sur **Orange Data Mining**, un logiciel visuel et gratuit 
 
 ![Affiche de la formation Machine Learning No Code : quatre modules, à partir du 30 novembre 2026, 100 % en ligne](/images/communaute/ml-no-code-affiche.webp)
 
-## Les informations pratiques
+## Le format de la session
 
-- **Début :** lundi 30 novembre 2026, pour 4 jours.
+- **Dates :** du lundi 30 novembre au jeudi 3 décembre 2026.
 - **Format :** 100 % en ligne, en direct sur Google Meet, 2 h 30 au maximum par séance.
 - **Prix :** gratuit, ouvert à tous.
 - **Prérequis :** un ordinateur connecté à Internet. Aucune connaissance en programmation n'est nécessaire.
-- **Places :** le nombre de places est limité, inscrivez-vous rapidement.
+- **Places :** en nombre limité.
 
 ## Votre formateur
 
@@ -39,8 +41,6 @@ La formation est animée par [Patrick Mbonjo Etia](/talents/mbonjo-etia-patrick-
 
 La formation est aussi l'occasion de découvrir **Pineapple**, l'application de campus numérique conçue à Douala, et ouvre la voie à une **cooptation dans Gemula Community** pour les participants qui souhaitent continuer à apprendre et à contribuer avec nous.
 
-## S'inscrire
+## Et la prochaine session ?
 
-L'inscription se fait sur WhatsApp, au **+237 6 82 37 55 73** : [envoyer ma demande d'inscription](https://wa.me/237682375573?text=Bonjour%20Gemula%2C%20je%20souhaite%20m%27inscrire%20%C3%A0%20la%20formation%20Machine%20Learning%20No%20Code%20du%2030%20novembre.).
-
-Vous voulez être prévenu des prochaines sessions ? [Rejoignez Gemula Community](/communaute#rejoindre).
+Les inscriptions à cette session sont closes. Pour être prévenu des prochaines formations gratuites, [rejoignez Gemula Community](/communaute#rejoindre) ou suivez la [chaîne WhatsApp](https://whatsapp.com/channel/0029VbDxo9v5q08h4gSF1X38).
