@@ -11,8 +11,8 @@ const questions = (await getCollection('diagnostic')).reduce((n, d) => n + d.dat
 const bilan = [
   { valeur: String(projets), texte: 'projets construits, dont Dataikos Atlas et Pineapple' },
   { valeur: String(talents), texte: 'talents dans le collectif' },
-  { valeur: '1', texte: "atelier d'initiation à l'IA pour les 6-16 ans avec EK NumériK" },
-  { valeur: '1', texte: 'formation gratuite en Machine Learning pour la communauté' },
+  { valeur: '2', texte: "ateliers d'initiation à l'IA chez EK NumériK" },
+  { valeur: '2', texte: 'formations menées, dont le Machine Learning No Code' },
   { valeur: String(questions), texte: 'questions dans le diagnostic en ligne' }
 ];
 
