@@ -1,0 +1,38 @@
+{
+  "objet": "Félicitations et reprise de vos activités au sein de Gemula",
+  "apercu": "Toute l'équipe de Gemula vous félicite pour votre victoire, et prépare votre retour.",
+  "titre": "Félicitations, et la suite ensemble",
+  "blocs": [
+    {"p": "Madame BAGNEKI,"},
+    {"p": "Nous tenons d'abord à vous féliciter, ainsi que l'ensemble du mouvement Marron, pour votre victoire aux élections de l'Association des Étudiants de l'École Nationale Supérieure Polytechnique de Douala. Cette réussite témoigne d'un engagement sérieux dont vous pouvez être fière. L'ensemble de l'équipe de **Gemula** vous adresse ses sincères félicitations et ses meilleurs vœux de réussite dans les responsabilités qui s'ouvrent à vous."},
+    {"p": "Vous nous aviez informés à l'avance de votre implication dans la campagne, et nous avions convenu ensemble de la comprendre et de revenir à notre rythme de travail habituel une fois les élections terminées. Nous y sommes, et c'est l'objet de ce message."},
+
+    {"titre": "📌 Ce qui a avancé sans vous"},
+    {"p": "Durant cette période, plusieurs activités importantes se sont déroulées ou ont progressé sans votre participation :"},
+    {"ul": [
+      "les formations internes en **Machine Learning No-code** ;",
+      "la production des vidéos destinées à nos réseaux sociaux ;",
+      "le démarrage de la conception de notre projet **POESAM** ;",
+      "la négociation du contrat avec **Futura Construction** ;",
+      "la première et la deuxième formation pour enfants chez **EK NumériK** ;",
+      "la finalisation de la plateforme [Pineapple](https://pineapple-gogl.vercel.app/) et les premiers tests ;",
+      "d'autres chantiers en cours au sein de l'équipe."
+    ]},
+
+    {"titre": "🤝 Votre réintégration, étape par étape"},
+    {"p": "Nous souhaitons désormais organiser votre réintégration dans de bonnes conditions, selon les étapes suivantes :"},
+    {"ol": [
+      "**Un point d'échange** d'une trentaine de minutes avec la direction de Gemula, en début de semaine prochaine, afin de faire le bilan et de définir les modalités de votre reprise. Nous vous laissons proposer un créneau qui vous convienne ;",
+      "**Un récapitulatif** des contenus et formations manqués, transmis à l'issue de ce point, accompagné des supports nécessaires à votre mise à niveau ;",
+      "**La reprise de vos responsabilités** et de votre participation régulière aux réunions et aux travaux d'équipe."
+    ]},
+
+    {"titre": "💬 Une place réaliste et durable"},
+    {"encadre": "Gemula repose sur l'engagement de chacun de ses membres, et votre contribution nous est précieuse. Nous mesurons que vos nouvelles responsabilités au sein de l'AE seront prenantes. Si vous anticipez des contraintes de disponibilité, nous vous invitons à nous en informer dès maintenant, afin que nous définissions ensemble une place réaliste et durable au sein de l'équipe."},
+    {"p": "Dans l'attente de votre retour, nous vous renouvelons nos félicitations."}
+  ],
+  "signataire": {
+    "nom": "AAT NDONGO David Meilleur",
+    "fonction": "Lead Founder &amp; Data/AI Engineer"
+  }
+}
