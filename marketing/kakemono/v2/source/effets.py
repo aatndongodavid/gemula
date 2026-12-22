@@ -39,7 +39,11 @@ def gradient(y0,y1,color,a0,a1):
 mask=lambda n: load(n).getchannel('A')
 
 layers=[]  # (groupe, nom, image, masque, mode, opacité, visible)
-def add(g,n,im,m=None,mode='normal',op=1.0,vis=True): layers.append((g,n,im,m,mode,op,vis))
+textes=json.load(open(f'{work}/textes.json'))
+def add(g,n,im,m=None,mode='normal',op=1.0,vis=True,texte=None): layers.append((g,n,im,m,mode,op,vis,texte))
+def calque(g,n,cle):
+    if load(cle).getbbox(): add(g,n,load(cle))
+    for t in textes.get(cle,[]): add(g,t['texte'],load(t['id']),texte=t)
 add('01 Fond','Fond ivoire',load('fond'))
 add('01 Fond','Ombre du bandeau (flou gaussien 14 mm)',shadow(load('haut'),14,10,.35))
 add('01 Fond','Bandeau nuit',load('haut'))
@@ -70,20 +74,20 @@ add('03 Photos','Fondu bas de photo (masque dégradé)',gradient(730,830,(21,19,
 add('04 Logo','Lueur du logo (flou gaussien 14 mm)',shadow(load('logo'),14,0,.8,(255,110,20)),None,'screen',.7)
 add('04 Logo','Logo Gemula',load('logo'))
 for n,l in [('accroche','Accroche'),('titre1','Titre ligne 1'),('titre2','Titre ligne 2'),('sous_titre','Expertises')]:
-    add('05 Titres',l,load(n))
+    calque('05 Titres',l,n)
 cf=load('cartes_fonds')
 add('06 Cartes','Ombre des cartes (flou gaussien 14 mm)',shadow(cf,14,12,.2))
 add('06 Cartes','Fonds des cartes',cf)
-for n in ('apprendre','construire','transmettre'): add('06 Cartes',n.capitalize(),load('carte_'+n))
-add('07 Contact','Appel',load('appel'))
+for n in ('apprendre','construire','transmettre'): calque('06 Cartes',n.capitalize(),'carte_'+n)
+calque('07 Contact','Appel','appel')
 add('07 Contact','Ombre QR (flou gaussien 7 mm)',shadow(load('qr'),7,5,.25))
 add('07 Contact','QR code gemula.org',load('qr'))
 add('07 Contact','Pied de page',load('pied'))
-add('07 Contact','Coordonnées',load('contacts'))
+calque('07 Contact','Coordonnées','contacts')
 
 comp=np.zeros((H,W,3),np.float32); manifest=[]
 os.makedirs(f'{work}/psd',exist_ok=True)
-for i,(g,n,im,m,mode,op,vis) in enumerate(layers):
+for i,(g,n,im,m,mode,op,vis,txt) in enumerate(layers):
     a=np.asarray(im.getchannel('A'),np.float32)/255
     if m is not None: a=a*(np.asarray(m,np.float32)/255)
     box=im.getbbox()
@@ -94,6 +98,7 @@ for i,(g,n,im,m,mode,op,vis) in enumerate(layers):
         comp[y0:y1,x0:x1]=b*(1-al)+s*al
     e=dict(group=g,name=n,left=box[0],top=box[1],w=box[2]-box[0],h=box[3]-box[1],mode=mode,opacity=op,file=f'{i:02d}.rgba')
     open(f'{work}/psd/{e["file"]}','wb').write(im.crop(box).tobytes())
+    if txt: e['text']=txt
     if m is not None:
         mb=m.getbbox(); e['mask']=dict(left=mb[0],top=mb[1],w=mb[2]-mb[0],h=mb[3]-mb[1],file=f'{i:02d}.mask')
         open(f'{work}/psd/{i:02d}.mask','wb').write(m.crop(mb).tobytes())

@@ -9,6 +9,11 @@ for(const l of m.layers){
  if(l.mask){const k=l.mask,a=fs.readFileSync(d+'/'+k.file),px=new Uint8ClampedArray(a.length*4);
   for(let i=0;i<a.length;i++){px[i*4]=px[i*4+1]=px[i*4+2]=a[i];px[i*4+3]=255}
   c.mask={left:k.left,top:k.top,right:k.left+k.w,bottom:k.top+k.h,defaultColor:0,imageData:{width:k.w,height:k.h,data:px}}}
+ if(l.text){const t=l.text,k=m.width/850,h=t.couleur.replace('#','');
+  c.text={text:t.texte,transform:[1,0,0,1,t.x*k,t.y*k],antiAlias:'smooth',shapeType:'point',
+   style:{font:{name:t.police},fontSize:t.taille*k,tracking:Math.round(t.espacement/t.taille*1000),
+    fillColor:{r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16)}},
+   paragraphStyle:{justification:t.alignement}}}
  g.children.push(c)}
 fs.writeFileSync(process.argv[3],writePsdBuffer({width:m.width,height:m.height,children:groups,
  imageData:data('composite.rgba',m.width,m.height),

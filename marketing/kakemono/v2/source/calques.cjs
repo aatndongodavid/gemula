@@ -47,8 +47,19 @@ const L={
  pied:`<path d="M0 1800Q425 1762 850 1800V2000H0Z" fill="${N}"/><path d="M0 1800Q425 1762 850 1800" fill="none" stroke="${O}" stroke-width="10"/>`,
  contacts:t(48,1840,27,'gemula.org',{a:'start',c:W})+t(425,1840,24,'contact@gemula.org',{f:'I',w:600,c:W})+t(802,1840,24,'LinkedIn : Gemula',{f:'I',w:600,c:W,a:'end'}),
 };
+const L2={};
 const br=await chromium.launch(),p=await br.newPage({viewport:{width:3346,height:7874}});
+const textes={};
 for(const [n,c] of Object.entries(L)){
+ (c.match(/<text [^>]*>[^<]*<\/text>/g)||[]).forEach((el,i)=>{
+  const a=k=>el.match(new RegExp(' '+k+'="([^"]*)"'))[1],id=`txt_${n}_${i}`;
+  (textes[n]=textes[n]||[]).push({id,texte:el.match(/>([^<]*)</)[1],x:+a('x'),y:+a('y'),taille:+a('font-size'),
+   police:(a('font-family')==='P'?'Poppins':'Inter')+'-'+{400:'Regular',600:'SemiBold',700:'Bold'}[a('font-weight')],
+   couleur:a('fill'),alignement:{start:'left',middle:'center',end:'right'}[a('text-anchor')],espacement:+a('letter-spacing')});
+  L2[id]=el;});
+ L2[n]=c.replace(/<text [^>]*>[^<]*<\/text>/g,'');}
+fs.writeFileSync(out+'/textes.json',JSON.stringify(textes));
+for(const [n,c] of Object.entries(L2)){
  const svg=c.startsWith('<svg')?c:c;
  await p.setContent(`<style>${css}html,body{margin:0;background:transparent}svg.r{display:block;width:3346px;height:7874px}</style><svg class="r" viewBox="0 0 850 2000" preserveAspectRatio="none">${svg}</svg>`);
  await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${out}/${n}.png`,omitBackground:true});}

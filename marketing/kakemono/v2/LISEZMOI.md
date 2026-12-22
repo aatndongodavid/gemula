@@ -5,8 +5,8 @@
 - `kakemono-gemula-v2-85x200.psd` : fichier Photoshop (calques, masques de fusion). Non versionné
   (environ 40 Mo) ; à régénérer avec les commandes ci-dessous.
 
-Les flous sont appliqués dans les pixels des calques (pas en filtres dynamiques) et les textes
-sont en pixels : on les modifie dans `source/calques.cjs`.
+Les flous sont appliqués dans les pixels des calques (pas en filtres dynamiques) mais les textes
+sont des calques de texte modifiables (installer les polices Poppins et Inter).
 
 Outils : Node (`playwright`, `qrcode`, `ag-psd`) et Python (`pillow`, `numpy`). Depuis `source/` :
 
