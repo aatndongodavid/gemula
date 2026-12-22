@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Kakémono Gemula, 85 × 200 cm</title>
+<style>
+@font-face{font-family:Poppins;font-weight:600;src:url(assets/Poppins-600.woff2)}
+@font-face{font-family:Poppins;font-weight:700;src:url(assets/Poppins-700.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(assets/Inter-Regular.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(assets/Inter-SemiBold.woff2)}
+@page{size:850mm 2000mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:850mm;height:2000mm;overflow:hidden}
+body{font-family:Inter,sans-serif;color:#141414;text-align:center;
+  background:linear-gradient(170deg,#ffe27a 0%,#ffc928 45%,#ffa51f 100%);
+  display:flex;flex-direction:column;align-items:center;
+  /* bas : 15 cm laissés libres, souvent cachés par le boîtier du roll-up */
+  padding:50mm 50mm 150mm}
+.logo{width:270mm}
+h1{font:700 90mm/1.06 Poppins,sans-serif;letter-spacing:-.02em;margin-top:38mm}
+h1 em{display:block;font-style:normal;color:#e04a00}
+.intro{font-size:35mm;line-height:1.4;margin-top:28mm}
+.intro b{font-weight:600}
+.photo{width:750mm;height:525mm;object-fit:cover;border-radius:28mm;border:7mm solid #fff;margin-top:38mm}
+ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14mm;width:750mm;margin-top:28mm}
+li{font:600 32mm/1 Poppins,sans-serif;background:#141414;color:#fff;border-radius:18mm;padding:20mm 8mm}
+.contact{display:flex;align-items:center;gap:40mm;width:750mm;margin-top:auto;text-align:left}
+.qr{width:230mm;height:230mm;border-radius:18mm}
+.contact p{font:600 38mm/1.3 Poppins,sans-serif}
+.contact strong{display:block;font-size:72mm;font-weight:700}
+.contact span{display:block;font:400 30mm Inter,sans-serif;margin-top:12mm}
+</style>
+<body>
+<img class="logo" src="assets/gemula-logo.png" alt="Gemula">
+<h1>Là où le talent <em>devient un impact.</em></h1>
+<p class="intro">Un collectif étudiant d’innovation technologique à <b>Douala</b>.<br>
+Nous apprenons, nous construisons,<br>nous transmettons, nous collaborons.</p>
+<img class="photo" src="assets/equipe-gemula.webp" alt="L’équipe Gemula">
+<ul><li>Data &amp; IA</li><li>Logiciel &amp; web</li><li>Data engineering</li><li>Design UI/UX</li></ul>
+<div class="contact">
+  <img class="qr" src="assets/qr-gemula.svg" alt="QR code vers gemula.org">
+  <p>Découvrez-nous<strong>gemula.org</strong><span>contact@gemula.org</span></p>
+</div>
+</body>
+</html>
