@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Flyer 4 · Joyeux Noël</title>
+<!-- Visuel carré 1080 x 1080 : sapin fait des carrés du damier Gemula, tréma du « ë » en carrés -->
+<style>
+  @font-face { font-family: 'Poppins'; font-weight: 600; src: url('assets/Poppins-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-weight: 700; src: url('assets/Poppins-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/Inter-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 700; src: url('assets/Inter-Bold.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; }
+  body { position: relative; font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased; color: #8E1206;
+    background: radial-gradient(70% 60% at 62% 40%, #FFFFFF 0%, #FFF8F0 60%, #FBEFE3 100%); }
+  .abs { position: absolute; }
+
+  /* Petits carrés qui tombent comme des flocons */
+  .flocon { position: absolute; border-radius: 2px; opacity: .55; }
+
+  /* Lettrage */
+  .joyeux { left: 214px; top: 286px; font-family: Poppins; font-weight: 600; font-size: 58px; letter-spacing: -.01em; color: #8E1206; }
+  .no { left: 132px; top: 312px; font-family: Poppins; font-weight: 700; font-size: 300px; line-height: 1; letter-spacing: -.06em; color: #FF5000; }
+  .el { left: 360px; top: 566px; font-family: Poppins; font-weight: 700; font-size: 300px; line-height: 1; letter-spacing: -.05em; color: #9E1608; }
+  /* Tréma du « ë » : deux carrés du damier */
+  .trema { position: absolute; width: 40px; height: 40px; border-radius: 6px; box-shadow: 0 8px 14px -6px rgba(120,20,0,.45); }
+
+  .phrase { left: 92px; top: 650px; width: 270px; text-align: right; font-size: 31px; line-height: 1.32; color: #6E1006; }
+  .phrase b { font-weight: 700; color: #9E1608; }
+
+  /* Sapin : rangées du damier, légèrement inclinées comme un drapeau qui ondule */
+  .sapin { left: 612px; top: 318px; width: 360px; }
+  .rang { display: flex; justify-content: center; margin-top: -2px; }
+  .case { width: 78px; height: 78px; border-radius: 9px; margin: 0 1px; position: relative;
+    box-shadow: 0 14px 22px -12px rgba(120,30,0,.55), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -4px 8px rgba(0,0,0,.12); }
+  .case.o { background: linear-gradient(155deg, #FF7A33 0%, #FF5000 55%, #E54600 100%); }
+  .case.r { background: linear-gradient(155deg, #C02414 0%, #9E1608 60%, #7E0E04 100%); }
+  .case.b { background: linear-gradient(155deg, #FFFFFF 0%, #F6EEE6 100%); }
+  /* Une petite lumière sur certaines cases */
+  .case.l::after { content: ''; position: absolute; width: 12px; height: 12px; right: 12px; top: 12px; border-radius: 50%;
+    background: #FFE28A; box-shadow: 0 0 10px 3px rgba(255,214,90,.85); }
+  .tronc { width: 54px; height: 54px; margin: 2px auto 0; border-radius: 8px; background: linear-gradient(155deg, #3B2418, #1E120B); box-shadow: 0 14px 20px -10px rgba(0,0,0,.5); }
+  .ombre-sol { left: 662px; top: 700px; width: 260px; height: 40px; border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, rgba(120,40,0,.22), transparent 70%); }
+
+  .etoile { left: 748px; top: 214px; width: 88px; filter: drop-shadow(0 0 18px rgba(255,200,60,.9)) drop-shadow(0 8px 10px rgba(140,80,0,.35)); }
+
+  /* Date en arc au-dessus de l'étoile */
+  .arc { left: 662px; top: 148px; width: 260px; height: 130px; }
+
+  .bas { left: 0; right: 0; top: 958px; display: flex; justify-content: center; align-items: center; gap: 22px; color: #8E1206; }
+  .bas img { height: 58px; }
+  .sep { width: 2px; height: 40px; background: #8E1206; opacity: .55; }
+  .res { display: flex; gap: 10px; align-items: center; }
+  .res span { display: inline-flex; width: 38px; height: 38px; border-radius: 8px; background: #8E1206; color: #fff; align-items: center; justify-content: center; font-family: Poppins; font-weight: 700; font-size: 21px; }
+  .site { font-family: Poppins; font-weight: 600; font-size: 26px; letter-spacing: .12em; }
+</style>
+</head>
+<body>
+  <div id="flocons"></div>
+
+  <svg class="abs arc" viewBox="0 0 260 130" aria-hidden="true">
+    <defs><path id="courbe" d="M20 120 A110 110 0 0 1 240 120"/></defs>
+    <text font-family="Poppins" font-weight="600" font-size="21" letter-spacing="5" fill="#8E1206"><textPath href="#courbe" startOffset="50%" text-anchor="middle">25 DÉCEMBRE 2026</textPath></text>
+  </svg>
+
+  <svg class="abs etoile" viewBox="0 0 100 96" aria-hidden="true">
+    <defs><linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".5" stop-color="#FFC531"/><stop offset="1" stop-color="#E39A00"/></linearGradient></defs>
+    <path d="M50 2l13.6 29.6L96 35.4 71.6 57.8 78.4 90 50 73.6 21.6 90l6.8-32.2L4 35.4l32.4-3.8Z" fill="url(#or)"/>
+  </svg>
+
+  <div class="abs sapin" aria-hidden="true">
+    <div class="rang" style="transform: rotate(-3deg)"><div class="case o l"></div></div>
+    <div class="rang" style="transform: rotate(2.5deg)"><div class="case r"></div><div class="case b"></div></div>
+    <div class="rang" style="transform: rotate(-2deg)"><div class="case o"></div><div class="case r l"></div><div class="case o"></div></div>
+    <div class="rang" style="transform: rotate(2deg)"><div class="case r"></div><div class="case o l"></div><div class="case b"></div><div class="case o"></div></div>
+    <div class="tronc"></div>
+  </div>
+  <div class="abs ombre-sol"></div>
+
+  <div class="abs joyeux">joyeux</div>
+  <div class="abs no">no</div>
+  <div class="abs el">el</div>
+  <span class="trema" style="left: 408px; top: 606px; background: linear-gradient(155deg, #FF7A33, #FF5000); transform: rotate(-8deg)"></span>
+  <span class="trema" style="left: 474px; top: 600px; background: linear-gradient(155deg, #C02414, #8E1206); transform: rotate(6deg)"></span>
+
+  <p class="abs phrase"><b>Le plus beau</b><br>cadeau, c'est<br><b>le talent</b><br>qu'on<br><b>partage.</b></p>
+
+  <div class="abs bas">
+    <img src="assets/gemula-logo.webp" alt="Gemula">
+    <span class="sep"></span>
+    <div class="res"><span>in</span><span>f</span></div>
+    <span class="sep"></span>
+    <span class="site">gemula.org</span>
+  </div>
+
+  <script>
+    // Flocons carrés : positions fixes (graine) pour un rendu identique à chaque génération
+    let g = 7;
+    const rnd = () => (g = (g * 9301 + 49297) % 233280) / 233280;
+    const zone = document.getElementById('flocons');
+    const couleurs = ['#FF5000', '#9E1608', '#FFC531'];
+    for (let i = 0; i < 46; i++) {
+      const s = document.createElement('span');
+      const t = 6 + rnd() * 12;
+      const x = rnd() * 1080, y = rnd() * 900;
+      // On évite le cœur du lettrage pour garder la lisibilité
+      if ((x > 100 && x < 1000 && y > 270 && y < 880) || (x > 640 && x < 960 && y > 120 && y < 300)) { i--; continue; }
+      s.className = 'flocon';
+      s.style.cssText = `left:${x}px;top:${y}px;width:${t}px;height:${t}px;background:${couleurs[i % 3]};transform:rotate(${rnd() * 60 - 30}deg);opacity:${.25 + rnd() * .45}`;
+      zone.appendChild(s);
+    }
+  </script>
+</body>
+</html>
