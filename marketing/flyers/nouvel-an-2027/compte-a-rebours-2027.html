@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compte à rebours 2027 · Gemula</title>
+<!-- Visuel 1080 x 1350 : une horloge dont l'aiguille éclaire 2027 ; les années passées sont les étapes de Gemula. -->
+<style>
+  @font-face { font-family: 'Poppins'; font-weight: 500; src: url('assets/Poppins-500.woff2') format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-weight: 600; src: url('assets/Poppins-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-weight: 700; src: url('assets/Poppins-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/Inter-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('assets/Inter-SemiBold.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { position: relative; font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased;
+    background: radial-gradient(80% 60% at 75% 22%, #1C0A05 0%, #0C0807 45%, #060607 100%); }
+  .abs { position: absolute; }
+  svg.scene { position: absolute; inset: 0; }
+
+  .logo { left: 64px; top: 58px; height: 84px; }
+
+  .titre { left: 72px; top: 1000px; font-family: Poppins; font-weight: 600; font-size: 30px; letter-spacing: .42em; }
+  .or { background: linear-gradient(100deg, #A87B1F 0%, #F6E3A1 30%, #D4AF37 52%, #FFF4C8 68%, #B8892A 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .accroche { left: 72px; top: 1052px; width: 430px; font-size: 24px; line-height: 1.45; color: #D9CDB4; }
+
+  /* Frise des étapes de Gemula */
+  .frise { left: 72px; right: 72px; bottom: 64px; display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 0; border-top: 1px solid rgba(212,175,55,.35); padding-top: 22px; }
+  .etape { position: relative; padding-right: 24px; }
+  .etape::before { content: ''; position: absolute; top: -28px; left: 0; width: 11px; height: 11px; border-radius: 2px; background: #6B4A1A; }
+  .etape.vive::before { background: #FF5000; box-shadow: 0 0 12px 3px rgba(255,80,0,.7); }
+  .etape b { display: block; font-family: Poppins; font-weight: 700; font-size: 26px; color: #8C7A57; letter-spacing: .02em; }
+  .etape.vive b { color: #FFD36B; }
+  .etape span { display: block; margin-top: 4px; font-size: 17px; line-height: 1.4; color: #8E887C; }
+  .etape.vive span { color: #E7DCC2; }
+</style>
+</head>
+<body>
+  <svg class="scene" viewBox="0 0 1080 1350" aria-hidden="true">
+    <defs>
+      <linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C2"/><stop offset=".45" stop-color="#E2B54B"/><stop offset="1" stop-color="#9C6E1C"/></linearGradient>
+      <linearGradient id="orChiffres" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4CF"/><stop offset=".55" stop-color="#F2C566"/><stop offset="1" stop-color="#C98A1E"/></linearGradient>
+      <linearGradient id="faisceau" gradientUnits="userSpaceOnUse" x1="820" y1="300" x2="110" y2="849">
+        <stop offset="0" stop-color="#FF5000" stop-opacity=".0"/>
+        <stop offset=".18" stop-color="#FF5000" stop-opacity=".55"/>
+        <stop offset=".75" stop-color="#E23A00" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#B32000" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="moyeu" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF3C8"/><stop offset=".5" stop-color="#E0B04A"/><stop offset="1" stop-color="#8A5E16"/></radialGradient>
+      <filter id="flou8"><feGaussianBlur stdDeviation="8"/></filter>
+      <filter id="flou2"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="lueur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+
+    <!-- Cadran : anneaux dorés et graduations (centre 820,300) -->
+    <g id="cadran"></g>
+
+    <!-- Faisceau projeté par l'aiguille des minutes -->
+    <polygon points="820,300 -42,651 262,1047" fill="url(#faisceau)" filter="url(#flou8)"/>
+    <polygon points="820,300 37,754 183,944" fill="url(#faisceau)" opacity=".55"/>
+
+    <!-- Années passées, de plus en plus effacées -->
+    <g font-family="Poppins" font-weight="700" text-anchor="middle">
+      <text x="664" y="918" font-size="150" fill="#C9A45A" opacity=".34" transform="rotate(-75 664 918)" filter="url(#flou2)">2026</text>
+      <text x="886" y="938" font-size="132" fill="#C9A45A" opacity=".2" transform="rotate(-95 886 938)" filter="url(#flou2)">2025</text>
+      <text x="1090" y="880" font-size="120" fill="#C9A45A" opacity=".11" transform="rotate(-115 1090 880)" filter="url(#flou2)">2024</text>
+      <!-- 2027, éclairé -->
+      <text x="372" y="780" font-size="236" fill="url(#orChiffres)" transform="rotate(-45 372 780)" filter="url(#lueur)" letter-spacing="-6">2027</text>
+    </g>
+
+    <!-- Aiguille des heures (vers le bas) -->
+    <g filter="url(#lueur)">
+      <polygon points="814,300 826,300 822,600 818,600" fill="url(#or)"/>
+      <rect x="811" y="510" width="18" height="18" rx="3" fill="#FF5000" transform="rotate(45 820 519)"/>
+    </g>
+    <!-- Aiguille des minutes (vers 2027), ornée de carrés du damier -->
+    <g filter="url(#lueur)">
+      <polygon points="826,306 814,294 520,590 527,597" fill="url(#or)"/>
+      <rect x="662" y="447" width="20" height="20" rx="3" fill="#FF5000" transform="rotate(45 672 457)"/>
+      <rect x="590" y="519" width="14" height="14" rx="2" fill="#FFD36B" transform="rotate(45 597 526)"/>
+    </g>
+    <circle cx="820" cy="300" r="22" fill="url(#moyeu)"/>
+    <circle cx="820" cy="300" r="6" fill="#5E3E0C"/>
+  </svg>
+
+
+  <img class="abs logo" src="assets/gemula-logo.webp" alt="Gemula">
+
+  <div class="abs titre or">BONNE ANNÉE</div>
+  <p class="abs accroche">Le compte à rebours est terminé.<br>En 2027, on passe à l'impact.</p>
+
+  <div class="abs frise">
+    <div class="etape"><b>2024</b><span>Gemula naît à Douala</span></div>
+    <div class="etape"><b>2026</b><span>8 projets, Pineapple en pilote, 2 ateliers chez EK&nbsp;NumériK</span></div>
+    <div class="etape vive"><b>2027</b><span>Votre année.</span></div>
+  </div>
+
+  <script>
+    // Graduations du cadran, calculées autour du centre (820, 300)
+    const g = document.getElementById('cadran');
+    const ns = 'http://www.w3.org/2000/svg';
+    const cx = 820, cy = 300;
+    const el = (n, a) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); g.appendChild(e); return e; };
+    // Anneaux
+    el('circle', { cx, cy, r: 770, fill: 'none', stroke: 'url(#or)', 'stroke-width': 2.2, opacity: .55 });
+    el('circle', { cx, cy, r: 735, fill: 'none', stroke: 'rgba(212,175,55,.18)', 'stroke-width': 1 });
+    el('circle', { cx, cy, r: 470, fill: 'none', stroke: 'rgba(212,175,55,.22)', 'stroke-width': 1.2 });
+    el('circle', { cx, cy, r: 440, fill: 'none', stroke: 'rgba(212,175,55,.10)', 'stroke-width': 1 });
+    // 60 graduations, 12 marquées
+    for (let i = 0; i < 60; i++) {
+      const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+      const grand = i % 5 === 0;
+      const r1 = grand ? 690 : 708, r2 = 730;
+      el('line', { x1: cx + r1 * Math.cos(a), y1: cy + r1 * Math.sin(a), x2: cx + r2 * Math.cos(a), y2: cy + r2 * Math.sin(a),
+        stroke: grand ? '#D4AF37' : 'rgba(212,175,55,.35)', 'stroke-width': grand ? 3 : 1.3, 'stroke-linecap': 'round' });
+    }
+    // Petites graduations intérieures
+    for (let i = 0; i < 120; i++) {
+      const a = (i / 120) * Math.PI * 2;
+      el('line', { x1: cx + 448 * Math.cos(a), y1: cy + 448 * Math.sin(a), x2: cx + 462 * Math.cos(a), y2: cy + 462 * Math.sin(a),
+        stroke: 'rgba(212,175,55,.18)', 'stroke-width': 1 });
+    }
+  </script>
+</body>
+</html>
