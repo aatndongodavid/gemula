@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bon début de semaine 5 · Gemula</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+  .contact { display: flex; align-items: center; gap: 14px; font-family: Poppins; font-weight: 600; font-size: 26px; white-space: nowrap; } .contact svg { width: 32px; height: 32px; }
+  body { background: #FFFBF7; }
+  .filet { left: 0; top: 0; width: 1080px; height: 1350px; }
+  .voile-clair { inset: 0; background: linear-gradient(180deg, #FFFBF7 0%, #FFFBF7 36%, rgba(255,251,247,0) 58%); }
+  .logo { left: 50%; top: 46px; height: 104px; transform: translateX(-50%); }
+  /* Les trois lignes ont exactement la même largeur (voir le script) */
+  .bon { left: 170px; width: 740px; top: 184px; display: flex; justify-content: space-between; font-family: Poppins; font-weight: 700; font-size: 44px; line-height: 1; color: #0B0B0C; }
+  .ligne { left: 170px; white-space: nowrap; transform-origin: 0 0; font-family: Poppins; font-weight: 700; line-height: 1; letter-spacing: -.035em; padding-top: .16em;
+    background: linear-gradient(105deg, #E63E00 0%, #FF5000 48%, #FF6E1F 48.2%, #FF9A3D 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .l1 { left: 159px; top: 190px; } .l2 { left: 165px; top: 408px; }
+  .equipe { left: -22px; top: 608px; width: 1130px; filter: contrast(1.04) drop-shadow(0 18px 26px rgba(70,20,0,.35)); }
+  .bandeau { left: 118px; right: 118px; top: 1140px; height: 90px; border-radius: 30px 30px 0 0; background: #0B0B0C; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 29px; }
+  .bas { left: 0; right: 0; top: 1222px; bottom: 0; padding: 0 72px; display: flex; align-items: center; justify-content: space-between; color: #0B0B0C; background: radial-gradient(60% 160% at 50% 0%, #FFA24D, #FF5000 85%); }
+</style>
+</head>
+<body>
+  <!-- Damier étiré par la vitesse, à la place du champ de l'exemple -->
+  <svg class="abs filet" viewBox="0 0 1080 1350" aria-hidden="true">
+    <defs>
+      <pattern id="d" width="260" height="120" patternUnits="userSpaceOnUse"><rect width="260" height="120" fill="#FFE3CC"/><rect width="130" height="60" fill="#FF6A1A"/><rect x="130" y="60" width="130" height="60" fill="#FFB066"/></pattern>
+      <filter id="v" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="55 3"/></filter>
+    </defs>
+    <g transform="rotate(-14 540 900)"><rect x="-300" y="420" width="1700" height="1100" fill="url(#d)" filter="url(#v)"/></g>
+  </svg>
+  <div class="abs voile-clair"></div>
+  <img class="abs logo" src="assets/gemula-logo.webp" alt="Gemula">
+  <div class="abs bon"><span>B</span><span>O</span><span>N</span></div>
+  <div class="abs ligne l1" data-l="751">DÉBUT</div>
+  <div class="abs ligne l2" data-l="745">DE SEMAINE</div>
+  <img class="abs equipe" src="assets/equipe.webp" alt="">
+  <div class="abs bandeau">À tous ceux qui apprennent, créent et transmettent.</div>
+  <div class="abs bas"><div class="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.4l1.4-4.5a8.6 8.6 0 1 1 16.1-4.3Z"/><path d="M9 8.2c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .5-.1.7l-.5.6c-.2.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.2.6 0l.6-.7c.2-.2.4-.2.7-.1l1.8.9c.3.1.4.3.4.5 0 .9-.6 1.8-1.5 2-1.6.3-3.7-.6-5.5-2.4S8.4 10.6 8.7 9c.1-.3.1-.6.3-.8Z"/></svg>+237 6 82 37 55 73</div><div class="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.4 5 13 0 18.4M12 2.8c-5 5.4-5 13 0 18.4"/></svg>gemula.org</div></div>
+  <script>
+    // Ajuste la taille de chaque ligne à la largeur data-l (bords des lettres alignés sur « BON »)
+    document.fonts.load('700 100px Poppins').then(() => document.querySelectorAll('.ligne').forEach(l => {
+      l.style.fontSize = '100px'; l.style.fontSize = (100 * l.dataset.l / l.offsetWidth) + 'px';
+    }));
+  </script>
+</body>
+</html>

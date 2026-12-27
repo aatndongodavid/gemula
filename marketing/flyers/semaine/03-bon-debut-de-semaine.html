@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bon début de semaine 3 · Gemula</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+  .contact { display: flex; align-items: center; gap: 14px; font-family: Poppins; font-weight: 600; font-size: 26px; white-space: nowrap; } .contact svg { width: 32px; height: 32px; }
+  body { background: #fff; }
+  /* Photo découpée par une grande courbe en bas à droite */
+  .scene { left: 0; top: 0; width: 1080px; height: 1168px; overflow: hidden; border-bottom-right-radius: 440px 300px; background: #C9A27C; }
+  .decor { left: -120px; top: -100px; width: 1400px; height: 1400px; object-fit: cover; filter: blur(26px) saturate(1.2) brightness(1.18) sepia(.25); }
+  .chaleur { inset: 0; background: linear-gradient(120deg, rgba(255,190,120,.15), rgba(255,120,40,.35)); }
+  .formes { inset: 0; width: 1080px; height: 1168px; }
+  .lydia { left: -215px; top: 44px; width: 904px; filter: contrast(1.06) saturate(1.08) drop-shadow(0 18px 30px rgba(60,20,0,.3)); }
+  .texte { left: 512px; top: 160px; width: 540px; color: #0B0B0C; }
+  .texte .titre { font-size: 91px; color: #fff; text-shadow: 0 3px 18px rgba(150,40,0,.25); }
+  .texte p { margin: 24px 0 0 6px; width: 400px; font-weight: 600; font-size: 33px; line-height: 1.32; }
+  .bas { left: 72px; bottom: 44px; display: grid; gap: 16px; color: #0B0B0C; }
+  .logo { right: 72px; bottom: 42px; height: 100px; }
+</style>
+</head>
+<body>
+  <div class="abs scene">
+    <img class="abs decor" src="assets/lydia-fond.webp" alt="">
+    <div class="abs chaleur"></div>
+    <svg class="abs formes" viewBox="0 0 1080 1168" fill="none" aria-hidden="true">
+      <defs><linearGradient id="g" x1=".2" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FF5000"/><stop offset=".55" stop-color="#FF7A2B"/><stop offset="1" stop-color="#FFB14A"/></linearGradient></defs>
+      <path d="M1080 62 C 880 40, 640 60, 530 140 C 420 222, 440 380, 520 520 C 610 690, 740 800, 890 800 C 980 800, 1040 760, 1080 700 Z" fill="url(#g)"/>
+      <!-- Carrés du damier Gemula, arrondis comme des galets -->
+      <rect x="452" y="70" width="74" height="74" rx="22" transform="rotate(-14 489 107)" fill="#FF5000"/>
+      <rect x="850" y="752" width="112" height="112" rx="32" transform="rotate(16 906 808)" fill="#FF5000"/>
+      <g stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M640 38 C 770 8, 920 10, 1058 34"/><path d="M700 690 C 740 750, 780 785, 830 806"/><path d="M946 760 C 1010 730, 1062 780, 1040 836 C 1022 880, 960 884, 916 852"/></g>
+    </svg>
+    <img class="abs lydia" src="assets/lydia.webp" alt="">
+    <div class="abs texte"><div class="titre">Bon début<br>de semaine</div><p>Le talent se cultive dès le lundi&nbsp;matin.</p></div>
+  </div>
+  <div class="abs bas"><div class="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.4 5 13 0 18.4M12 2.8c-5 5.4-5 13 0 18.4"/></svg>gemula.org</div><div class="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.4l1.4-4.5a8.6 8.6 0 1 1 16.1-4.3Z"/><path d="M9 8.2c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .5-.1.7l-.5.6c-.2.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.2.6 0l.6-.7c.2-.2.4-.2.7-.1l1.8.9c.3.1.4.3.4.5 0 .9-.6 1.8-1.5 2-1.6.3-3.7-.6-5.5-2.4S8.4 10.6 8.7 9c.1-.3.1-.6.3-.8Z"/></svg>+237 6 82 37 55 73</div></div>
+  <img class="abs logo" src="assets/gemula-logo.webp" alt="Gemula">
+</body>
+</html>
