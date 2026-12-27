@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bon début de semaine 2 · Gemula</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+  .fond { filter: blur(22px) saturate(1.2) brightness(.62); }
+  .voile { background: radial-gradient(70% 50% at 70% 70%, rgba(255,80,0,.28), transparent 70%),
+                       linear-gradient(180deg, rgba(8,9,10,.25) 0%, rgba(8,9,10,.1) 40%, rgba(8,9,10,.55) 80%, rgba(8,9,10,.95) 100%); }
+  .grand { left: 66px; top: 250px; }
+  .grand .titre { font-size: 168px; text-shadow: 0 12px 40px rgba(0,0,0,.35); }
+  .equipe { right: -150px; bottom: 120px; width: 960px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)) saturate(1.05) contrast(1.05);
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 78%, transparent 100%); }
+  .carte { left: 72px; top: 800px; width: 500px; padding: 40px 42px 44px; background: linear-gradient(150deg, rgba(20,20,22,.62), rgba(20,20,22,.42)); }
+  .icone { width: 68px; height: 68px; border-radius: 16px; background: #FF5000; display: flex; align-items: center; justify-content: center; }
+  .icone svg { width: 38px; height: 38px; }
+  .carte p { margin-top: 28px; font-size: 36px; line-height: 1.25; letter-spacing: -.01em; }
+  .feuille { right: 64px; top: 64px; width: 84px; filter: blur(1.5px); transform: rotate(-24deg); opacity: .9; }
+</style>
+</head>
+<body>
+  <img class="abs fond" src="assets/equipe-gemula.webp" alt="">
+  <div class="abs voile"></div>
+  <svg class="abs anneaux" viewBox="0 0 1080 1350" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="1.2" aria-hidden="true">
+    <circle cx="760" cy="980" r="380"/><circle cx="760" cy="980" r="560"/><circle cx="760" cy="980" r="760"/>
+  </svg>
+
+  <!-- Un carré du damier qui flotte, comme la feuille de l'exemple -->
+  <svg class="abs feuille" viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="10" width="80" height="80" rx="12" fill="#FF5000"/><rect x="10" y="10" width="40" height="40" rx="8" fill="#FF8547"/></svg>
+
+  <div class="abs marque"><img src="assets/gemula-logo.webp" alt="Gemula"><div>Collectif d'innovation<br>Douala, Cameroun</div></div>
+
+  <div class="abs grand"><div class="titre">Bon début<br><span class="orange">de semaine</span></div></div>
+
+  <img class="abs equipe" src="assets/equipe.webp" alt="">
+
+  <div class="abs carte verre">
+    <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg></div>
+    <p>Un grand projet commence toujours par un lundi bien&nbsp;lancé.</p>
+  </div>
+
+  <div class="abs pastille">gemula.org</div>
+  <div class="abs tel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.4l1.4-4.5a8.6 8.6 0 1 1 16.1-4.3Z"/><path d="M9 8.2c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .5-.1.7l-.5.6c-.2.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.2.6 0l.6-.7c.2-.2.4-.2.7-.1l1.8.9c.3.1.4.3.4.5 0 .9-.6 1.8-1.5 2-1.6.3-3.7-.6-5.5-2.4S8.4 10.6 8.7 9c.1-.3.1-.6.3-.8Z"/></svg>
+    +237 6 82 37 55 73
+  </div>
+</body>
+</html>
