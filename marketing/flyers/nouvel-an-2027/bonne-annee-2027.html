@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bonne année 2027 · Gemula</title>
+<!-- Visuel 1080 x 1350 : soleil levant à la place du « 0 », dunes, texte en or. Couleurs du kit Gemula. -->
+<style>
+  @font-face { font-family: 'Poppins'; font-weight: 500; src: url('assets/Poppins-500.woff2') format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-weight: 600; src: url('assets/Poppins-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-weight: 700; src: url('assets/Poppins-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/Inter-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('assets/Inter-SemiBold.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { position: relative; background: #08090A; font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+  .abs { position: absolute; }
+
+  /* Ciel : du noir Gemula vers un rouge-orangé profond à l'horizon */
+  .ciel { inset: 0 0 auto 0; height: 860px;
+    background: radial-gradient(60% 55% at 50% 66%, rgba(255,110,20,.55), transparent 70%),
+                linear-gradient(180deg, #1A0503 0%, #4A0A04 38%, #8E1A06 64%, #C33608 82%, #E25410 100%); }
+  /* Trame fine, comme sur l'original */
+  .trame { inset: 0 0 auto 0; height: 860px; opacity: .08;
+    background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+    background-size: 6px 6px; mask-image: linear-gradient(180deg, #000, transparent 85%); }
+
+  /* « 2 » et « 27 » : dégradé orange Gemula vers or */
+  .chiffres { left: 0; right: 0; top: 490px; height: 330px; }
+  .chiffre { position: absolute; top: 0; font-family: Poppins; font-weight: 700; font-size: 400px; line-height: .82; letter-spacing: -.06em;
+    background: linear-gradient(180deg, #FF3A0A 0%, #FF5000 38%, #FF8A2A 70%, #FFC24A 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .c2 { left: -26px; }
+  .c27 { right: -40px; }
+
+  /* Soleil qui se lève à la place du « 0 » */
+  .soleil { left: 268px; top: 382px; width: 470px; height: 470px; border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, #FFE6A8 0%, #FFB347 18%, #FF6A10 46%, #D52A04 74%, #8E1206 100%); }
+  /* Lueur ronde autour du soleil (pas d'ombre portée, pour éviter les bords carrés) */
+  .halo { left: 63px; top: 177px; width: 880px; height: 880px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,120,30,.55) 0%, rgba(255,90,10,.28) 30%, rgba(255,80,0,.08) 52%, transparent 68%); }
+
+  .dunes { left: 0; top: 720px; width: 1080px; height: 330px; }
+
+  .bas-fond { left: 0; right: 0; top: 1000px; bottom: 0; background: #08090A; }
+
+  /* Haut gauche : « BONNE ANNÉE » espacé */
+  .coin { left: 72px; top: 80px; font-family: Inter; font-weight: 600; font-size: 17px; letter-spacing: .5em; line-height: 1.7; color: #E9C977; }
+  .coin i { display: block; margin-top: 16px; width: 2px; height: 64px; background: linear-gradient(#FF5000, transparent); }
+  .logo-haut { right: 72px; top: 70px; height: 70px; }
+
+  /* Texte en or */
+  .or { background: linear-gradient(100deg, #A87B1F 0%, #F6E3A1 28%, #D4AF37 50%, #FFF4C8 66%, #B8892A 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .titre { left: 0; right: 0; top: 1046px; text-align: center; font-family: Poppins; font-weight: 500; font-size: 62px; letter-spacing: .32em; padding-left: .32em; }
+  .trait { left: 50%; top: 1142px; width: 96px; height: 3px; margin-left: -48px; border-radius: 3px; background: linear-gradient(90deg, #FF5000, #FFC24A); }
+  .devise { left: 0; right: 0; top: 1170px; text-align: center; font-family: Inter; font-size: 25px; letter-spacing: .12em; color: #E7DCC2; }
+  .slogan { left: 0; right: 0; top: 1226px; text-align: center; font-family: Inter; font-size: 17px; letter-spacing: .3em; text-transform: uppercase; }
+
+  .barres { left: 72px; bottom: 56px; font-family: Poppins; font-weight: 500; font-size: 26px; color: #FF5000; letter-spacing: -.05em; }
+  .site { left: 0; right: 0; bottom: 52px; text-align: center; font-family: Inter; font-size: 18px; letter-spacing: .24em; padding-left: .24em; color: #9A9FA8; }
+  .arc { right: -150px; bottom: -150px; width: 340px; height: 340px; border-radius: 50%; border: 1.5px solid rgba(255,80,0,.75); }
+</style>
+</head>
+<body>
+  <div class="abs ciel"></div>
+  <div class="abs trame"></div>
+
+  <div class="abs coin">BONNE<br>ANNÉE<i></i></div>
+  <img class="abs logo-haut" src="assets/gemula-logo.webp" alt="Gemula">
+
+  <div class="abs halo"></div>
+  <div class="abs soleil"></div>
+  <div class="abs chiffres"><span class="chiffre c2">2</span><span class="chiffre c27">27</span></div>
+
+  <!-- Dunes : la crête principale ondule comme le drapeau Gemula -->
+  <svg class="abs dunes" viewBox="0 0 1080 330" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="liseré" x1="0" x2="1"><stop offset="0" stop-color="#FF5000" stop-opacity=".2"/><stop offset=".45" stop-color="#FFC24A"/><stop offset="1" stop-color="#FF5000" stop-opacity=".3"/></linearGradient>
+      <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0B05"/><stop offset=".5" stop-color="#0D0706"/><stop offset="1" stop-color="#08090A"/></linearGradient>
+      <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A1206"/><stop offset="1" stop-color="#140806"/></linearGradient>
+    </defs>
+    <path d="M0 90 C 180 40, 330 150, 520 104 S 860 40, 1080 120 L1080 330 L0 330Z" fill="url(#dune2)" opacity=".9"/>
+    <path d="M0 70 C 150 40, 260 30, 400 70 S 640 120, 760 96 S 960 30, 1080 54 L1080 330 L0 330Z" fill="url(#dune1)"/>
+    <path d="M0 70 C 150 40, 260 30, 400 70 S 640 120, 760 96 S 960 30, 1080 54" fill="none" stroke="url(#liseré)" stroke-width="3"/>
+    <path d="M0 190 C 220 130, 420 230, 640 180 S 980 150, 1080 200 L1080 330 L0 330Z" fill="#08090A"/>
+    <path d="M0 190 C 220 130, 420 230, 640 180 S 980 150, 1080 200" fill="none" stroke="rgba(255,90,10,.35)" stroke-width="1.5"/>
+  </svg>
+  <div class="abs bas-fond"></div>
+
+  <div class="abs titre or">VOTRE ANNÉE.</div>
+  <div class="abs trait"></div>
+  <div class="abs devise">Rêver plus grand. Créer plus. Aller plus loin.</div>
+  <div class="abs slogan or">Là où le talent devient un impact</div>
+
+  <div class="abs barres">///</div>
+  <div class="abs site">gemula.org</div>
+  <div class="abs arc"></div>
+</body>
+</html>
